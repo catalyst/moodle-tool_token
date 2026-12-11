@@ -30,5 +30,4 @@ class more_than_one_user_exception extends \moodle_exception {
     public function __construct() {
         parent::__construct('error:morethanoneuser', 'tool_token', '', '', null);
     }
-
 }

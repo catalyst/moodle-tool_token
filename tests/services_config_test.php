@@ -27,12 +27,11 @@ use advanced_testcase;
  *
  * @covers \tool_token\services_config
  */
-class services_config_test extends advanced_testcase {
-
+final class services_config_test extends advanced_testcase {
     /**
      * Test getting supported services.
      */
-    public function test_get_supported_services() {
+    public function test_get_supported_services(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -92,11 +91,11 @@ class services_config_test extends advanced_testcase {
      *
      * @return array[]
      */
-    public function get_enabled_services_data_provider() : array {
+    public function get_enabled_services_data_provider(): array {
         return [
             ['', []],
             ['test', ['test']],
-            ['test,1, null, , ,0,false', ['test', '1', ' null', '0', 'false']]
+            ['test,1, null, , ,0,false', ['test', '1', ' null', '0', 'false']],
         ];
     }
 
@@ -108,13 +107,14 @@ class services_config_test extends advanced_testcase {
      * @param string $configvalue A value for saving to config.
      * @param array $expected Expected list of enabled services.
      */
-    public function test_get_enabled_services(string $configvalue, array $expected) {
+    public function test_get_enabled_services(string $configvalue, array $expected): void {
         $this->resetAfterTest();
 
         $servicesconfig = new services_config();
 
         $this->assertIsArray($servicesconfig->get_enabled_services());
-        $this->assertEmpty($servicesconfig->get_enabled_services());;
+        $this->assertEmpty($servicesconfig->get_enabled_services());
+        ;
 
         set_config('services', $configvalue, 'tool_token');
         $this->assertEquals($expected, $servicesconfig->get_enabled_services());
@@ -123,7 +123,7 @@ class services_config_test extends advanced_testcase {
     /**
      * Test is_service_enabled method.
      */
-    public function test_is_service_enabled() {
+    public function test_is_service_enabled(): void {
         $this->resetAfterTest();
 
         set_config('services', 'service1,ser vice2, service3, ,   service4', 'tool_token');
@@ -145,7 +145,7 @@ class services_config_test extends advanced_testcase {
     /**
      * Test get service by shortname.
      */
-    public function test_get_service_by_shortname() {
+    public function test_get_service_by_shortname(): void {
         global $DB;
 
         $this->resetAfterTest();

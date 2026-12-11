@@ -28,7 +28,6 @@ require_once("$CFG->libdir/externallib.php");
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class token_generator {
-
     /**
      * The instance of services config.
      * @var \tool_token\services_config
@@ -49,7 +48,7 @@ class token_generator {
      *
      * @return int
      */
-    protected function get_token_lifetime() : int {
+    protected function get_token_lifetime(): int {
         return (int) get_config('tool_token', 'tokenlifetime');
     }
 
@@ -58,7 +57,7 @@ class token_generator {
      *
      * @return int
      */
-    protected function get_valid_until() : int {
+    protected function get_valid_until(): int {
         $validuntil = $this->get_token_lifetime();
 
         if ($validuntil > 0) {
@@ -76,7 +75,7 @@ class token_generator {
      *
      * @return token
      */
-    public function generate(int $userid, string $serviceshortname) : token {
+    public function generate(int $userid, string $serviceshortname): token {
         global $DB;
 
         require_capability('tool/token:generatetoken', \context_user::instance($userid));
@@ -93,7 +92,7 @@ class token_generator {
         $conditions = [
             'userid' => $userid,
             'externalserviceid' => $service->id,
-            'tokentype' => EXTERNAL_TOKEN_PERMANENT
+            'tokentype' => EXTERNAL_TOKEN_PERMANENT,
         ];
 
         // Check existing tokens.
@@ -146,5 +145,4 @@ class token_generator {
 
         return new token($token, $validuntil);
     }
-
 }

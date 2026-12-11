@@ -27,12 +27,11 @@ use advanced_testcase;
  *
  * @covers \tool_token\token
  */
-class token_test extends advanced_testcase {
-
+final class token_test extends advanced_testcase {
     /**
      * Test getters methods.
      */
-    public function test_getters() {
+    public function test_getters(): void {
         $token = new token('test', 12345);
         $this->assertSame('test', $token->get_token());
         $this->assertSame(12345, $token->get_validuntil());

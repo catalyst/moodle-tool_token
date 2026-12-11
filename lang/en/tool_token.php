@@ -25,16 +25,16 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Token generator';
-$string['token:generatetoken'] = 'Generate Token';
-$string['privacy:metadata'] = 'The Token generator plugin does not store any personal data.';
-$string['error:morethanoneuser'] = 'More than one user found.';
-$string['error:servicenotavailable'] = 'Service is not available!';
-$string['error:incorrectfield'] = 'Field is not enabled for fetching users';
 $string['auth'] = 'Enabled auth methods';
 $string['auth_desc'] = 'Token can be generated for users with enabled auth methods only.';
+$string['error:incorrectfield'] = 'Field is not enabled for fetching users';
+$string['error:morethanoneuser'] = 'More than one user found.';
+$string['error:servicenotavailable'] = 'Service is not available!';
+$string['pluginname'] = 'Token generator';
+$string['privacy:metadata'] = 'The Token generator plugin does not store any personal data.';
 $string['services'] = 'Enabled services';
 $string['services_desc'] = 'Token can be generated for enabled services only.';
+$string['token:generatetoken'] = 'Generate Token';
 $string['tokenlifetime'] = 'Token lifetime';
 $string['tokenlifetime_desc'] = 'Once generated tokens will be valid for configured time. Note: 0 means no restriction.';
 $string['usermatchfields'] = 'Enabled user fields';

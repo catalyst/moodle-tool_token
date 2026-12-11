@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace tool_token;
 
 defined('MOODLE_INTERNAL') || die();
@@ -29,7 +28,6 @@ require_once($CFG->dirroot . '/user/profile/lib.php');
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class fields_config {
-
     /**
      * A list of user matching fields from {user} table
      */
@@ -44,7 +42,7 @@ class fields_config {
      * A list of supported types of profile fields.
      */
     const SUPPORTED_TYPES_OF_PROFILE_FIELDS = [
-        'text'
+        'text',
     ];
 
     /**
@@ -57,14 +55,14 @@ class fields_config {
      *
      * @return string[]
      */
-    public function get_supported_fields() : array {
+    public function get_supported_fields(): array {
         $choices = self::MATCH_FIELDS_FROM_USER_TABLE;
 
         $customfields = profile_get_custom_fields(true);
 
         if (!empty($customfields)) {
             // Remove not supported fields.
-            $result = array_filter($customfields, function($customfield) {
+            $result = array_filter($customfields, function ($customfield) {
                 return in_array($customfield->datatype, self::SUPPORTED_TYPES_OF_PROFILE_FIELDS) &&
                     $customfield->forceunique == 1;
             });
@@ -88,7 +86,7 @@ class fields_config {
      *
      * @return array
      */
-    public function get_enabled_fields() : array {
+    public function get_enabled_fields(): array {
         $result = [];
 
         $config = get_config('tool_token', 'usermatchfields');
@@ -97,7 +95,7 @@ class fields_config {
             $userfields = explode(',', $config);
 
             // Remove all empty strings.
-            $result = array_filter($userfields, function($value) {
+            $result = array_filter($userfields, function ($value) {
                 return trim($value) !== '';
             });
         }
@@ -114,7 +112,7 @@ class fields_config {
      * @param string $fieldname User field name.
      * @return bool
      */
-    public function is_custom_profile_field(string $fieldname) : bool {
+    public function is_custom_profile_field(string $fieldname): bool {
         // Basically all fields should be profile except MATCH_FIELDS_FROM_USER_TABLE.
         return !in_array($fieldname, self::MATCH_FIELDS_FROM_USER_TABLE);
     }
@@ -126,7 +124,7 @@ class fields_config {
      *
      * @return bool
      */
-    public function is_field_enabled(string $fieldname) : bool {
+    public function is_field_enabled(string $fieldname): bool {
         return in_array($this->normalise_field($fieldname), $this->get_enabled_fields());
     }
 
@@ -135,13 +133,13 @@ class fields_config {
      *
      * @return array
      */
-    public function get_enabled_auth_methods() : array {
+    public function get_enabled_auth_methods(): array {
         $result = [];
         $config = get_config('tool_token', 'auth');
 
         if (!empty($config)) {
             // Remove all empty strings if any.
-            $result = array_filter(explode(',', $config), function($value) {
+            $result = array_filter(explode(',', $config), function ($value) {
                 return trim($value) !== '';
             });
         }
@@ -156,7 +154,7 @@ class fields_config {
      *
      * @return string
      */
-    protected function normalise_field(string $fieldname) : string {
+    protected function normalise_field(string $fieldname): string {
         if ($this->is_custom_profile_field($fieldname)) {
             $fieldname = $this->prefix_custom_profile_field($fieldname);
         }
@@ -171,8 +169,7 @@ class fields_config {
      *
      * @return string
      */
-    protected function prefix_custom_profile_field(string $shortname) : string {
+    protected function prefix_custom_profile_field(string $shortname): string {
         return self::PROFILE_FIELD_PREFIX . $shortname;
     }
-
 }

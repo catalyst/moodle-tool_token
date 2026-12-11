@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace tool_token;
 
 /**
@@ -25,7 +24,6 @@ namespace tool_token;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class user_extractor {
-
     /**
      * An instance of fields config class.
      * @var \tool_token\fields_config
@@ -49,7 +47,7 @@ class user_extractor {
      *
      * @return \stdClass|null
      */
-    public function get_user(string $fieldname, string $fieldvalue) : ?\stdClass {
+    public function get_user(string $fieldname, string $fieldvalue): ?\stdClass {
         global $DB;
 
         if (!$this->fieldsconfig->is_field_enabled($fieldname)) {
@@ -63,7 +61,7 @@ class user_extractor {
             $joins = "";
             $fieldsql = "";
 
-            list($authsql, $params) = $DB->get_in_or_equal($auths, SQL_PARAMS_NAMED, 'auth');
+            [$authsql, $params] = $DB->get_in_or_equal($auths, SQL_PARAMS_NAMED, 'auth');
 
             if ($this->fieldsconfig->is_custom_profile_field($fieldname)) {
                 $joins .= " LEFT JOIN {user_info_field} f ON f.shortname = :fieldname ";

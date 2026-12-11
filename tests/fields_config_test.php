@@ -28,8 +28,7 @@ use stdClass;
  *
  * @covers \tool_token\fields_config
  */
-class fields_config_test extends advanced_testcase {
-
+final class fields_config_test extends advanced_testcase {
     /**
      * A helper function to create a custom profile field.
      *
@@ -39,7 +38,7 @@ class fields_config_test extends advanced_testcase {
      *
      * @return \stdClass
      */
-    protected function add_user_profile_field(string $shortname, string $datatype, bool $unique = false) : stdClass {
+    protected function add_user_profile_field(string $shortname, string $datatype, bool $unique = false): stdClass {
         global $DB;
 
         // Create a new profile field.
@@ -63,7 +62,7 @@ class fields_config_test extends advanced_testcase {
     /**
      * Test class constants.
      */
-    public function test_constants() {
+    public function test_constants(): void {
         $this->assertSame([
             'id' => 'id',
             'username' => 'username',
@@ -78,7 +77,7 @@ class fields_config_test extends advanced_testcase {
     /**
      * Test values for user match fields when no profile fields in the system.
      */
-    public function test_get_supported_fields_without_profile_fields() {
+    public function test_get_supported_fields_without_profile_fields(): void {
         $fields = new fields_config();
         $expected = [
             'id' => 'id',
@@ -93,7 +92,7 @@ class fields_config_test extends advanced_testcase {
     /**
      * Test values for user match fields when there are profile fields in the system.
      */
-    public function test_get_supported_fields_with_profile_fields() {
+    public function test_get_supported_fields_with_profile_fields(): void {
         $this->resetAfterTest();
 
         $fields = new fields_config();
@@ -117,7 +116,7 @@ class fields_config_test extends advanced_testcase {
 
         $profilefields = [
             'profile_text1' => 'text1',
-            'profile_text3' => 'text3'
+            'profile_text3' => 'text3',
         ];
         $expected = array_merge($userfields, $profilefields);
 
@@ -129,11 +128,11 @@ class fields_config_test extends advanced_testcase {
      *
      * @return array[]
      */
-    public function get_enabled_fields_data_provider() : array {
+    public function get_enabled_fields_data_provider(): array {
         return [
             ['', ['id']],
             ['test', ['id', 'test']],
-            ['test,1, null, , ,0,false', ['id', 'test', '1', ' null', '0', 'false']]
+            ['test,1, null, , ,0,false', ['id', 'test', '1', ' null', '0', 'false']],
         ];
     }
 
@@ -145,7 +144,7 @@ class fields_config_test extends advanced_testcase {
      * @param string $configvalue A value for saving to config.
      * @param array $expected Expected list of enabled fields.
      */
-    public function test_get_enabled_fields(string $configvalue, array $expected) {
+    public function test_get_enabled_fields(string $configvalue, array $expected): void {
         $this->resetAfterTest();
 
         $fieldsconfig = new fields_config();
@@ -162,7 +161,7 @@ class fields_config_test extends advanced_testcase {
     /**
      * Test we can distinguish custom profile fields.
      */
-    public function test_is_custom_profile_field() {
+    public function test_is_custom_profile_field(): void {
         $fieldsconfig = new fields_config();
 
         foreach (fields_config::MATCH_FIELDS_FROM_USER_TABLE as $fieldname) {
@@ -175,7 +174,7 @@ class fields_config_test extends advanced_testcase {
     /**
      * Test is_field_enabled method.
      */
-    public function test_is_field_enabled() {
+    public function test_is_field_enabled(): void {
         $this->resetAfterTest();
 
         set_config('usermatchfields', 'username,idnumber,profile_field1,field2', 'tool_token');
@@ -196,11 +195,11 @@ class fields_config_test extends advanced_testcase {
      *
      * @return array[]
      */
-    public function get_enabled_auth_data_provider() : array {
+    public function get_enabled_auth_data_provider(): array {
         return [
             ['', []],
             ['manual', ['manual']],
-            ['test,1, null, , ,0,false', ['test', '1', ' null', '0', 'false']]
+            ['test,1, null, , ,0,false', ['test', '1', ' null', '0', 'false']],
         ];
     }
 
@@ -212,7 +211,7 @@ class fields_config_test extends advanced_testcase {
      * @param string $configvalue A value for saving to config.
      * @param array $expected Expected list of enabled fields.
      */
-    public function test_get_enabled_auth_methods(string $configvalue, array $expected) {
+    public function test_get_enabled_auth_methods(string $configvalue, array $expected): void {
         $this->resetAfterTest();
 
         $fieldsconfig = new fields_config();
