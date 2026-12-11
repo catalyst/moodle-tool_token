@@ -32,8 +32,7 @@ use context_system;
  *
  * @runTestsInSeparateProcesses
  */
-class token_api_test extends advanced_testcase {
-
+final class token_api_test extends advanced_testcase {
     /**
      * Test  user 1.
      * @var \stdClass
@@ -57,6 +56,7 @@ class token_api_test extends advanced_testcase {
         // Need to include it here. Otherwise it complains about requirement running in separate process.
         require_once("$CFG->libdir/externallib.php");
         require_once($CFG->dirroot . '/user/profile/lib.php');
+        parent::setUp();
     }
 
     /**
@@ -64,7 +64,7 @@ class token_api_test extends advanced_testcase {
      *
      * @return int ID of a newly created service.
      */
-    protected function create_service() : int {
+    protected function create_service(): int {
         global $DB;
 
         return $DB->insert_record('external_services', (object) [
@@ -90,7 +90,7 @@ class token_api_test extends advanced_testcase {
      *
      * @return \stdClass
      */
-    protected function add_user_profile_field(string $shortname, string $datatype, bool $unique = false) : stdClass {
+    protected function add_user_profile_field(string $shortname, string $datatype, bool $unique = false): stdClass {
         global $DB;
 
         // Create a new profile field.
@@ -130,7 +130,7 @@ class token_api_test extends advanced_testcase {
     /**
      * Test getting a token without required permissions.
      */
-    public function test_get_token_without_permissions() {
+    public function test_get_token_without_permissions(): void {
         $this->resetAfterTest();
 
         set_config('auth', 'manual', 'tool_token');
@@ -160,7 +160,7 @@ class token_api_test extends advanced_testcase {
     /**
      * Test get token.
      */
-    public function test_get_token_with_by_user_with_permissions() {
+    public function test_get_token_with_by_user_with_permissions(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -222,7 +222,7 @@ class token_api_test extends advanced_testcase {
     /**
      * Test trying to get a token for not existing user.
      */
-    public function test_get_token_for_not_existing_user() {
+    public function test_get_token_for_not_existing_user(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
 
@@ -246,7 +246,7 @@ class token_api_test extends advanced_testcase {
     /**
      * Test get token by not enabled field.
      */
-    public function test_get_token_for_by_not_enabled_field() {
+    public function test_get_token_for_by_not_enabled_field(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         $this->create_service();
@@ -276,7 +276,7 @@ class token_api_test extends advanced_testcase {
     /**
      * Test getting a token by incorrect service.
      */
-    public function test_get_token_for_incorrect_service() {
+    public function test_get_token_for_incorrect_service(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         $this->create_service();
@@ -319,7 +319,7 @@ class token_api_test extends advanced_testcase {
     /**
      * Test getting a token if not auth methods enabled.
      */
-    public function test_get_token_is_no_auth_method_enabled() {
+    public function test_get_token_is_no_auth_method_enabled(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         $this->create_service();
@@ -344,5 +344,4 @@ class token_api_test extends advanced_testcase {
         $this->assertSame('Invalid parameter value detected', $token['exception']->message);
         $this->assertStringContainsString('User not found', $token['exception']->debuginfo);
     }
-
 }

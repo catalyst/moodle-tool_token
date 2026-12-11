@@ -28,8 +28,7 @@ use stdClass;
  *
  * @covers \tool_token\user_extractor
  */
-class user_extractor_test extends advanced_testcase {
-
+final class user_extractor_test extends advanced_testcase {
     /**
      * Helper method to mock fields_config.
      *
@@ -40,7 +39,7 @@ class user_extractor_test extends advanced_testcase {
             ->onlyMethods([
                 'is_field_enabled',
                 'is_custom_profile_field',
-                'get_enabled_auth_methods'
+                'get_enabled_auth_methods',
             ])->getMock();
     }
 
@@ -53,7 +52,7 @@ class user_extractor_test extends advanced_testcase {
      *
      * @return \stdClass
      */
-    protected function add_user_profile_field(string $shortname, string $datatype, bool $unique = false) : stdClass {
+    protected function add_user_profile_field(string $shortname, string $datatype, bool $unique = false): stdClass {
         global $DB;
 
         // Create a new profile field.
@@ -77,7 +76,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test a correct exception is thrown when trying to search by disable field.
      */
-    public function test_get_user_throw_exception_on_not_enabled_field() {
+    public function test_get_user_throw_exception_on_not_enabled_field(): void {
         $this->resetAfterTest();
 
         $fieldsconfig = $this->build_mocked_fieldsconfig();
@@ -96,7 +95,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test a correct exception is thrown when trying to search by disable field.
      */
-    public function test_get_user_throw_exception_if_found_more_than_one_user() {
+    public function test_get_user_throw_exception_if_found_more_than_one_user(): void {
         $this->resetAfterTest();
 
         $fieldsconfig = $this->build_mocked_fieldsconfig();
@@ -119,7 +118,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test getting a user by user field.
      */
-    public function test_get_user_by_user_field() {
+    public function test_get_user_by_user_field(): void {
         $this->resetAfterTest();
 
         $fieldsconfig = $this->build_mocked_fieldsconfig();
@@ -163,7 +162,7 @@ class user_extractor_test extends advanced_testcase {
     /**
      * Test getting a user by custom profile field.
      */
-    public function test_get_user_by_custom_profile_field() {
+    public function test_get_user_by_custom_profile_field(): void {
         $this->resetAfterTest();
 
         $fieldsconfig = $this->build_mocked_fieldsconfig();
@@ -212,5 +211,4 @@ class user_extractor_test extends advanced_testcase {
         $this->assertNull($extractor->get_user('field1', 'User 1 Field 1'));
         $this->assertNull($extractor->get_user('field2', 'User 2 Field 2'));
     }
-
 }

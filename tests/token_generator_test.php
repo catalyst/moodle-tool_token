@@ -30,8 +30,7 @@ use context_system;
  * @covers \tool_token\token_generator
  * @runTestsInSeparateProcesses
  */
-class token_generator_test extends advanced_testcase {
-
+final class token_generator_test extends advanced_testcase {
     /**
      * Helper method to mock services_config.
      *
@@ -47,7 +46,7 @@ class token_generator_test extends advanced_testcase {
      *
      * @return int ID of a newly created service.
      */
-    protected function create_service() : int {
+    protected function create_service(): int {
         global $DB;
 
         return $DB->insert_record('external_services', (object) [
@@ -67,7 +66,7 @@ class token_generator_test extends advanced_testcase {
     /**
      * Test exception if using incorrect user.
      */
-    public function test_generate_token_and_user_is_not_exist() {
+    public function test_generate_token_and_user_is_not_exist(): void {
         $this->resetAfterTest();
         $this->create_service();
         $tokengenerator = new token_generator($this->build_mocked_servicesconfig());
@@ -80,7 +79,7 @@ class token_generator_test extends advanced_testcase {
     /**
      * Test can't generate token without permissions.
      */
-    public function test_generate_token_without_permissions() {
+    public function test_generate_token_without_permissions(): void {
         $this->resetAfterTest();
         $this->create_service();
         $user = $this->getDataGenerator()->create_user();
@@ -96,7 +95,7 @@ class token_generator_test extends advanced_testcase {
     /**
      * Test exception when generating token for disabled service.
      */
-    public function test_generate_token_for_disabled_service() {
+    public function test_generate_token_for_disabled_service(): void {
         $this->resetAfterTest();
 
         $this->setAdminUser();
@@ -115,7 +114,7 @@ class token_generator_test extends advanced_testcase {
     /**
      * Test exception when generating token for not existing service.
      */
-    public function test_generate_token_for_not_existing_service() {
+    public function test_generate_token_for_not_existing_service(): void {
         $this->resetAfterTest();
 
         $this->setAdminUser();
@@ -125,7 +124,7 @@ class token_generator_test extends advanced_testcase {
         $builder = $this->getMockBuilder('\tool_token\services_config')
             ->onlyMethods([
                 'is_service_enabled',
-                'get_service_by_shortname'
+                'get_service_by_shortname',
             ]);
         $servicesconfig = $builder->getMock();
         $servicesconfig->method('is_service_enabled')->willReturn(true);
@@ -141,7 +140,7 @@ class token_generator_test extends advanced_testcase {
     /**
      * Simple test of generating a token.
      */
-    public function test_generate_token() {
+    public function test_generate_token(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -175,7 +174,7 @@ class token_generator_test extends advanced_testcase {
     /**
      * Test that we respect lifetime settings when generate tokens.
      */
-    public function test_generate_token_with_valid_until_configured() {
+    public function test_generate_token_with_valid_until_configured(): void {
         global $DB;
 
         $this->resetAfterTest();
@@ -212,7 +211,7 @@ class token_generator_test extends advanced_testcase {
     /**
      * Test generate correct token when existing token has null as valid until date.
      */
-    public function test_generate_token_correctly_if_existing_token_has_null_validuntil_date() {
+    public function test_generate_token_correctly_if_existing_token_has_null_validuntil_date(): void {
         global $DB;
 
         $this->resetAfterTest();

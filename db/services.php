@@ -42,5 +42,5 @@ $services = [
         'restrictedusers' => 1, // An administrator must link a user to this service.
         'enabled' => 0,
         'shortname' => 'tool_token_token_generator_service',
-    ]
+    ],
 ];

@@ -24,12 +24,11 @@ namespace tool_token;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class services_config {
-
     /**
      * Get the list of supported services.
      * @return array
      */
-    public function get_supported_services() : array {
+    public function get_supported_services(): array {
         global $DB;
 
         $services = [];
@@ -53,7 +52,7 @@ class services_config {
      *
      * @return array
      */
-    public function get_enabled_services() : array {
+    public function get_enabled_services(): array {
         $result = [];
 
         $config = get_config('tool_token', 'services');
@@ -61,7 +60,7 @@ class services_config {
         if (!empty($config)) {
             $services = explode(',', $config);
             // Remove all empty strings.
-            $result = array_filter($services, function($value) {
+            $result = array_filter($services, function ($value) {
                 return trim($value) !== '';
             });
         }
@@ -75,7 +74,7 @@ class services_config {
      * @param string $shortname Service shortname.
      * @return bool
      */
-    public function is_service_enabled(string $shortname) : bool {
+    public function is_service_enabled(string $shortname): bool {
         return in_array($shortname, $this->get_enabled_services());
     }
 
@@ -85,8 +84,7 @@ class services_config {
      * @param string $shortname Service shortname.
      * @return \stdClass|null
      */
-    public function get_service_by_shortname(string $shortname) : ?\stdClass {
+    public function get_service_by_shortname(string $shortname): ?\stdClass {
         return $this->get_supported_services()[$shortname] ?? null;
     }
-
 }

@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace tool_token\external;
 
 defined('MOODLE_INTERNAL') || die();
@@ -38,7 +37,6 @@ use tool_token\user_extractor;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class token_api extends external_api {
-
     /**
      * Get token for a user for a service.
      *
@@ -52,7 +50,7 @@ class token_api extends external_api {
      * @throws \tool_token\incorrect_field_exception
      * @throws \tool_token\more_than_one_user_exception
      */
-    public static function get_token(string $idtype, string $idvalue, string $service) : array {
+    public static function get_token(string $idtype, string $idvalue, string $service): array {
         $params = self::validate_parameters(self::get_token_parameters(), [
             'idtype'    => $idtype,
             'idvalue'   => $idvalue,
@@ -80,7 +78,7 @@ class token_api extends external_api {
      *
      * @return external_function_parameters
      */
-    public static function get_token_parameters() : external_function_parameters {
+    public static function get_token_parameters(): external_function_parameters {
         return new external_function_parameters([
             'idtype' => new external_value(PARAM_TEXT, 'Type of id with which to fetch a user.'),
             'idvalue' => new external_value(PARAM_TEXT, 'Value of id with which to fetch a user.'),
@@ -93,7 +91,7 @@ class token_api extends external_api {
      *
      * @return external_single_structure
      */
-    public static function get_token_returns() : external_single_structure {
+    public static function get_token_returns(): external_single_structure {
         return new external_single_structure([
             'userid' => new external_value(PARAM_INT, 'Internal Moodle ID of the found user.', VALUE_OPTIONAL),
             'token' => new external_value(PARAM_RAW, 'Generated token', VALUE_OPTIONAL),
@@ -104,5 +102,4 @@ class token_api extends external_api {
             ),
         ]);
     }
-
 }

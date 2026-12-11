@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace tool_token;
 
 /**
@@ -25,7 +24,6 @@ namespace tool_token;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class incorrect_field_exception extends \moodle_exception {
-
     /**
      * Constructor.
      *
@@ -34,5 +32,4 @@ class incorrect_field_exception extends \moodle_exception {
     public function __construct(string $fieldname) {
         parent::__construct('error:incorrectfield', 'tool_token', '', null, 'Field: "' . $fieldname . '"');
     }
-
 }

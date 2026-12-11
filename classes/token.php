@@ -24,7 +24,6 @@ namespace tool_token;
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class token {
-
     /**
      * Token hash.
      * @var string
@@ -63,5 +62,4 @@ class token {
     public function get_validuntil(): int {
         return $this->validuntil;
     }
-
 }
