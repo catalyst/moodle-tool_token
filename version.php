@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tool_token';
-$plugin->release = 2024112000;
-$plugin->version = 2024112000;
+$plugin->release = 2024112001;
+$plugin->version = 2024112001;
 $plugin->requires = 2024042200;
 $plugin->supports  = [404, 405];
 $plugin->maturity = MATURITY_STABLE;
